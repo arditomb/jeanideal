@@ -1,0 +1,46 @@
+{
+  "summary": "Full backend + frontend testing of Controle de Imóveis app. Backend: 10/10 pytest tests passed covering Properties (5 defaults seed), Categories (9 defaults seed), Expense CRUD, auto-status atrasado, mark-paid, filters (property/type/status/month/year), stats summary structure & values, CSV export. Frontend (mobile viewport 390x844): Dashboard loads with month selector, total R$ 5.383,00, donut chart by property, status cards (Pago/Pendente/Atrasado), upcoming list. All 5 property cards render (ap_palmares/ap_praia/ap_sorocaba/casa/galpao). Properties screen lists 5 imóveis with images, totals, paid counters. Property detail shows hero image, month nav, Particulares/Flutuantes tabs, total, expense list, Export PDF/CSV buttons, delete option. Histórico screen filters by month + imóvel + status correctly (verified Atrasado filter → 2 itens, R$ 352,30). Categorias screen shows 9 defaults + add modal. /expense/new form renders with property selector, category chips, title, amount, due-date, type tabs, recurring switch, status tabs, notes, attachment. Bottom nav navigates between all 4 tabs and FAB opens new expense correctly.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {
+        "screen": "global",
+        "issues": [
+          "Console warning: 'Invalid DOM property transform-origin. Did you mean transformOrigin?' — likely from a lucide-react-native icon or animation; harmless on web but should be reviewed.",
+          "Console warning: 'props.pointerEvents is deprecated. Use style.pointerEvents' — react-native-web deprecation; non-blocking."
+        ]
+      }
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_controle_imoveis.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "Optional: silence the 'transform-origin' DOM warning on web (likely from an animated component) for cleaner console.",
+    "Optional: when navigating quickly between bottom-nav tabs, previous screen's BottomNav remains briefly mounted — could cause duplicated testIDs during transitions (cosmetic, doesn't affect users)."
+  ],
+  "critical_code_review_comments": [
+    "server.py compute_status is invoked both on insert and on list — good, but writes during list reads can cause N writes per GET; consider batching for scale.",
+    "/api/expenses/export/csv is registered AFTER /api/expenses/{expense_id} but path has 2 segments so no conflict — confirmed via passing test.",
+    "Dashboard auto-schedules notifications on every focus; OK on web (noop) but worth gating on platform."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_controle_imoveis.py"
+  ],
+  "success_rate": {
+    "backend": "100%",
+    "frontend": "100%"
+  },
+  "seed_data_creation": "Tests create and immediately clean up TEST_-prefixed properties, categories, and expenses. No persistent test data left behind. Default seed (5 properties + 9 categories) verified.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Backend at /api/* fully functional. testIDs in BottomNav use lowercase pt-BR labels (tab-início, tab-imóveis, tab-histórico, tab-categorias) — note accent characters. When clicking bottom-nav, use .first as transition may briefly mount duplicate. Mobile viewport 390x844 required for proper Expo web rendering.",
+  "rca_of_issue": "N/A — no bugs found."
+}
