@@ -1,0 +1,107 @@
+{
+  "project_name": "Controle de Imóveis (Fixed Cost Control App)",
+  "theme": "LIGHT",
+  "archetype": "1 (Organic & Earthy)",
+  "language": "pt-BR",
+  "currency": "BRL",
+  "typography": {
+    "heading_font": "Outfit",
+    "body_font": "Manrope",
+    "scales": {
+      "h1": "text-4xl tracking-tight leading-none",
+      "h2": "text-2xl tracking-tight leading-tight",
+      "h3": "text-xl leading-tight",
+      "body": "text-base leading-relaxed",
+      "small": "text-sm leading-normal",
+      "label": "text-xs tracking-[0.2em] uppercase"
+    },
+    "guidelines": "Do not default to bold. Use font-medium or font-semibold for headings to keep the organic, soft feel. Use Outfit for all property names and dashboard metrics."
+  },
+  "colors": {
+    "background": "#FAF9F6",
+    "surface": "#FFFFFF",
+    "primary_text": "#1C2421",
+    "secondary_text": "#5C6B64",
+    "brand_primary": "#2F5233",
+    "borders": "#EAE7E0",
+    "status": {
+      "pago": {
+        "text": "#2F5233",
+        "bg": "#E9F2EB",
+        "border": "#CDE0D2"
+      },
+      "pendente": {
+        "text": "#9C6A2E",
+        "bg": "#FCF6EE",
+        "border": "#EBD9C1"
+      },
+      "atrasado": {
+        "text": "#B34A30",
+        "bg": "#FCEEEB",
+        "border": "#F2D0C9"
+      }
+    }
+  },
+  "layout_and_spacing": {
+    "container_padding": "p-4 sm:p-6",
+    "gap_standard": "gap-4",
+    "gap_large": "gap-6",
+    "border_radius": "rounded-2xl",
+    "surface_strategy": "Neumorphism Tactile: Flat white background with crisp 1px border (#EAE7E0). NO heavy drop shadows. Rely on structural grayscale borders to define hierarchy.",
+    "alignment": "Left-align all dense data and form inputs. Only center empty states."
+  },
+  "components": {
+    "property_card": "Vertical stack bento card. Top half: Image (h-32, rounded-t-2xl, object-cover) overlaid with a subtle gradient (black/30 to transparent) for property name contrast. Bottom half: p-4 with Total Expenses metric and mini status progress bar.",
+    "expense_list_item": "Horizontal flex. Icon on left wrapped in a soft background shape (rounded-xl p-3). Middle: Title & Due Date. Right: Value (R$) & Status Chip. Bottom border: 1px solid #EAE7E0.",
+    "status_chip": "Small pill badge (rounded-full). Padding px-3 py-1. Use text-xs font-semibold with respective status colors.",
+    "bottom_action_bar": "Fixed bottom navigation. Use a prominent, slightly asymmetrical Floating Action Button (FAB) for 'Nova Despesa' to break perfect symmetry.",
+    "chart_container": "Card with rounded-2xl, p-6, flat border. Use Recharts or Victory Native. Chart colors should follow the organic palette (forest greens, sage, terracotta, ochre).",
+    "tabs": "Pill-shaped segmented control (rounded-full bg-#EAE7E0 p-1) for toggling between 'Particulares' and 'Flutuantes' expenses."
+  },
+  "icons": {
+    "library": "Phosphor Icons",
+    "mapping": {
+      "agua": "Drop",
+      "luz": "Lightbulb",
+      "condominio": "Buildings",
+      "internet": "WifiHigh",
+      "gas": "Fire",
+      "iptu": "Bank",
+      "convenio": "Heartbeat",
+      "escola": "GraduationCap",
+      "telefone": "Phone",
+      "custom": "DotsThree"
+    }
+  },
+  "screens": [
+    {
+      "name": "Dashboard",
+      "description": "General overview. Top: 'Total do Mês' in large display font. Middle: Donut chart of expenses by property. Bottom: Horizontal scroll list of pending/late notifications."
+    },
+    {
+      "name": "Lista de Imóveis",
+      "description": "Vertical scroll of property cards. AP Palmares, AP Praia, AP Sorocaba, Casa, Galpão. Add '+' card at the bottom."
+    },
+    {
+      "name": "Detalhes do Imóvel & Despesas",
+      "description": "Property header. Month/Year horizontal selector. Tabs for 'Particulares' vs 'Flutuantes'. List of expenses. 'Exportar PDF/CSV' ghost button at the bottom."
+    },
+    {
+      "name": "Nova Despesa (Modal/BottomSheet)",
+      "description": "Form. Inputs for Categoria, Valor, Vencimento, Status. 'Anexar Comprovante' area (dashed border, bg-gray-50, camera icon)."
+    }
+  ],
+  "testing": {
+    "data_testid_convention": "kebab-case, role-based. Examples: add-expense-button, property-card-ap-palmares, expense-status-chip, export-pdf-button"
+  },
+  "media": {
+    "image_urls": {
+      "ap_palmares": "https://images.pexels.com/photos/31656143/pexels-photo-31656143.jpeg",
+      "ap_praia": "https://images.unsplash.com/photo-1768568080838-99d3db4ec953?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NzR8MHwxfHNlYXJjaHwxfHxiZWFjaGZyb250JTIwYXBhcnRtZW50JTIwYmFsY29ueSUyMHZpZXd8ZW58MHx8fHwxNzc4NTg5OTkyfDA&ixlib=rb-4.1.0&q=85",
+      "ap_sorocaba": "https://images.pexels.com/photos/35339499/pexels-photo-35339499.jpeg",
+      "casa": "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzN8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBob3VzZXxlbnwwfHx8fDE3Nzg1ODk5OTJ8MA&ixlib=rb-4.1.0&q=85",
+      "galpao": "https://images.pexels.com/photos/32390903/pexels-photo-32390903.jpeg"
+    }
+  },
+  "instructions_to_main_agent": "Implement a React Native Expo application using standard Native styling mapped to these Tailwind classes/concepts. Ensure Portuguese localization (dates: DD/MM/YYYY, currency: R$). The design should feel clean, low-stress (Organic & Earthy), avoiding harsh red/green colors. All interactive elements must have data-testid attributes."
+}
